@@ -5,20 +5,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        paper: "#faf8f4",
-        ink: "#1c1917",
-        muted: "#57534e",
-        line: "#e5ded2",
-        rust: { DEFAULT: "#b4441a", dark: "#8a3412", soft: "#f6e7dd" },
+        page: "#f0f2f5",
+        ink: "#222222",
+        muted: "#666666",
+        line: "#e3e5e8",
+        brand: { DEFAULT: "#1e73be", dark: "#155a96", soft: "#eaf3fb" },
       },
       fontFamily: {
-        serif: ["var(--font-serif)", "Georgia", "serif"],
-        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        mono: ["var(--font-mono)", "ui-monospace", "Consolas", "monospace"],
+        sans: ["var(--font-sans)", "Segoe UI", "Helvetica Neue", "Arial", "sans-serif"],
+        mono: ["var(--font-mono)", "Consolas", "monospace"],
       },
       maxWidth: {
-        page: "72rem",
-        prose: "44rem",
+        site: "1180px",
       },
     },
   },

@@ -1,3 +1,4 @@
+import { WithSidebar } from "@/components/Sidebar";
 import { Metadata } from "next";
 import { siteConfig } from "@/lib/siteConfig";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -39,7 +40,8 @@ export default function PrivacyPage() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <WithSidebar>
+      <div className="bg-white border border-line p-5 sm:p-8">
       <SchemaJsonLd schema={privacySchema} />
       <Breadcrumbs crumbs={[{ label: "Privacy Policy", href: "/privacy" }]} />
 
@@ -149,5 +151,6 @@ export default function PrivacyPage() {
         </section>
       </div>
     </div>
+      </WithSidebar>
   );
 }

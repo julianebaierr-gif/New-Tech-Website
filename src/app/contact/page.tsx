@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
+import { WithSidebar } from "@/components/Sidebar";
 import { siteConfig } from "@/lib/siteConfig";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 
@@ -11,9 +12,10 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="max-w-prose mx-auto px-4 sm:px-6 pt-6">
+    <WithSidebar>
+      <div className="bg-white border border-line p-5 sm:p-8">
       <Breadcrumbs crumbs={[{ label: "Contact", href: "/contact" }]} />
-      <h1 className="mt-6 font-serif text-[34px] sm:text-[42px] leading-tight font-bold">Contact</h1>
+      <h1 className="mt-6 mt-3 text-[30px] sm:text-[34px] leading-tight font-bold">Contact</h1>
 
       <div className="article-content mt-6">
         <p className="lead">
@@ -45,5 +47,6 @@ export default function ContactPage() {
         <p>We usually reply within a few working days.</p>
       </div>
     </div>
+      </WithSidebar>
   );
 }

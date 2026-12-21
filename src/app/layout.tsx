@@ -1,19 +1,18 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { Source_Serif_4, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Open_Sans, Roboto_Mono } from "next/font/google";
 import { siteConfig } from "@/lib/siteConfig";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SchemaJsonLd } from "@/components/SchemaJsonLd";
 
-const serif = Source_Serif_4({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-serif", display: "swap" });
-const sans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-sans", display: "swap" });
-const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" });
+const sans = Open_Sans({ subsets: ["latin"], weight: ["400", "600", "700"], variable: "--font-sans", display: "swap" });
+const mono = Roboto_Mono({ subsets: ["latin"], weight: ["400"], variable: "--font-mono", display: "swap" });
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#faf8f4",
+  themeColor: "#ffffff",
 };
 
 export const metadata: Metadata = {
@@ -48,7 +47,6 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
-      { url: "/icon.svg", type: "image/svg+xml" },
     ],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
@@ -86,12 +84,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   };
 
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <head>
         <SchemaJsonLd schema={siteSchema} />
         <script src="https://analytics.ahrefs.com/analytics.js" data-key="GWNiuxLBr7VCqm7S2X7EKQ" async />
       </head>
-      <body className="min-h-screen flex flex-col bg-paper text-ink font-sans antialiased">
+      <body className="min-h-screen flex flex-col bg-page text-ink font-sans text-[16px]">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

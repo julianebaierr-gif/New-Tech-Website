@@ -4,7 +4,8 @@ import { siteConfig, getCategory } from "@/lib/siteConfig";
 import { getArticlesByCategory } from "@/data/articles";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SchemaJsonLd } from "@/components/SchemaJsonLd";
-import { ArticleRow } from "@/components/ArticleCard";
+import { PostExcerpt } from "@/components/ArticleCard";
+import { WithSidebar } from "@/components/Sidebar";
 
 interface CategoryPageProps {
   params: Promise<{ slug: string }>;
@@ -56,21 +57,18 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   };
 
   return (
-    <div className="max-w-page mx-auto px-4 sm:px-6 pt-6">
+    <WithSidebar>
       <SchemaJsonLd schema={schema} />
-      <Breadcrumbs crumbs={[{ label: category.name, href: `/category/${category.slug}` }]} />
-
-      <header className="mt-6 pb-6 border-b-2 border-ink max-w-[52rem]">
-        <h1 className="font-serif text-[34px] sm:text-[42px] leading-tight font-bold">{category.name} guides</h1>
-        <p className="mt-4 text-lg text-muted leading-relaxed">{category.intro}</p>
-        <p className="mt-3 text-sm text-muted">{list.length} guides</p>
+      <header className="bg-white border border-line p-5 sm:p-7 mb-6">
+        <Breadcrumbs crumbs={[{ label: category.name, href: `/category/${category.slug}` }]} />
+        <h1 className="mt-3 text-[28px] sm:text-[32px] font-bold">Category: {category.name}</h1>
+        <p className="mt-3 text-[15.5px] leading-relaxed text-[#3c434a]">{category.intro}</p>
       </header>
-
-      <div className="max-w-[52rem]">
+      <div className="space-y-6">
         {list.map((a) => (
-          <ArticleRow key={a.slug} article={a} />
+          <PostExcerpt key={a.slug} article={a} />
         ))}
       </div>
-    </div>
+    </WithSidebar>
   );
 }

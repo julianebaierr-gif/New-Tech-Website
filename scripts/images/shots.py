@@ -723,8 +723,7 @@ def diagram(spec):
 RENDER = {'sheet': sheet, 'terminal': terminal, 'dialog': dialog, 'settings': settings, 'table': table_window,
           'keys': keys, 'code': code, 'chat': chat, 'diagram': diagram}
 
-BACKDROP = {'data-excel-automation': ((231, 239, 232), (214, 228, 217)), 'cloud-infrastructure': ((229, 235, 244), (212, 223, 238)),
-            'ai-developer-tools': ((238, 233, 245), (224, 216, 238)), 'os-systems': ((245, 236, 228), (236, 222, 209))}
+BACKDROP = {k: ((236, 238, 241), (236, 238, 241)) for k in ['data-excel-automation', 'cloud-infrastructure', 'ai-developer-tools', 'os-systems']}
 
 
 def shadowed(win):
@@ -732,7 +731,7 @@ def shadowed(win):
     pad = P(28)
     base = Image.new('RGBA', (win.width + 2 * pad, win.height + 2 * pad), (0, 0, 0, 0))
     sh = Image.new('RGBA', base.size, (0, 0, 0, 0))
-    ImageDraw.Draw(sh).rounded_rectangle([pad, pad + P(8), pad + win.width, pad + win.height + P(8)], radius=P(10), fill=(40, 30, 20, 70))
+    ImageDraw.Draw(sh).rounded_rectangle([pad, pad + P(8), pad + win.width, pad + win.height + P(8)], radius=P(10), fill=(20, 20, 20, 40))
     sh = sh.filter(ImageFilter.GaussianBlur(P(14)))
     base = Image.alpha_composite(base, sh)
     mask = Image.new('L', win.size, 0)
