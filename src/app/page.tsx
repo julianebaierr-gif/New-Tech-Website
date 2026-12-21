@@ -1,74 +1,122 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/siteConfig";
-import { getSortedArticles, getArticlesByCategory } from "@/data/articles";
-import { ArticleCard } from "@/components/ArticleCard";
+import { getSortedArticles, getArticleBySlug, articles } from "@/data/articles";
+import { ArticleCard, ArticleRow } from "@/components/ArticleCard";
 
 export const metadata: Metadata = {
   alternates: { canonical: siteConfig.baseUrl },
 };
 
+// Guides readers ask for most often; shown in the "Start here" box.
+const START_HERE = [
+  "excel-drop-down-list",
+  "how-to-remove-duplicates-in-excel",
+  "how-to-use-xlookup",
+  "windows-server-2019-end-of-life",
+  "how-to-factory-reset-hp-laptop",
+  "how-to-screenshot-on-dell",
+];
+
 export default function HomePage() {
-  const latest = getSortedArticles().slice(0, 6);
-  const latestSlugs = new Set(latest.map((a) => a.slug));
+  const sorted = getSortedArticles();
+  const lead = sorted[0];
+  const second = sorted.slice(1, 4);
+  const rest = sorted.slice(4, 16);
+  const startHere = START_HERE.map((s) => getArticleBySlug(s)).filter(Boolean);
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6">
-      <section className="py-10 sm:py-14 border-b border-gray-200">
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 max-w-3xl">
-          How-to guides for Excel, Windows, Linux and the cloud
-        </h1>
-        <p className="mt-4 text-lg text-gray-600 max-w-2xl leading-relaxed">
-          Plain-English answers to everyday computer jobs: the exact menu clicks, formulas and commands, what can go wrong,
-          and how to fix it.
-        </p>
-        <nav className="mt-6 flex flex-wrap gap-2" aria-label="Topics">
-          {siteConfig.categories.map((cat) => (
-            <Link
-              key={cat.slug}
-              href={`/category/${cat.slug}`}
-              className="px-3 py-1.5 rounded-md border border-gray-300 text-sm text-gray-800 hover:border-teal-700 hover:text-teal-700"
-            >
-              {cat.name}
-            </Link>
-          ))}
-        </nav>
-      </section>
+    <div className="max-w-page mx-auto px-4 sm:px-6">
+      <h1 className="sr-only">TechOps Wire: how-to guides for Excel, Windows, Mac, Linux and the cloud</h1>
 
-      <section className="py-10">
-        <h2 className="text-xl font-bold text-gray-900 mb-6">Latest guides</h2>
-        <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          {latest.map((article) => (
-            <ArticleCard key={article.slug} article={article} />
-          ))}
+      {/* Lead story */}
+      <section className="pt-8 pb-10 border-b border-line grid gap-6 md:grid-cols-[1.35fr_1fr] md:items-center">
+        <Link href={`/articles/${lead.slug}`} className="block overflow-hidden rounded-sm border border-line bg-white">
+          <img
+            src={lead.coverImage}
+            alt=""
+            width={1200}
+            height={630}
+            fetchPriority="high"
+            className="w-full aspect-[1200/630] object-cover"
+          />
+        </Link>
+        <div>
+          <Link
+            href={`/category/${lead.categorySlug}`}
+            className="text-[12px] font-semibold uppercase tracking-[0.08em] text-rust"
+          >
+            {lead.categoryName}
+          </Link>
+          <h2 className="mt-2 font-serif text-[30px] sm:text-[38px] leading-[1.15] font-bold">
+            <Link href={`/articles/${lead.slug}`} className="hover:text-rust">
+              {lead.headline}
+            </Link>
+          </h2>
+          <p className="mt-3 text-[17px] text-muted leading-relaxed">{lead.excerpt}</p>
+          <p className="mt-3 text-[13px] text-muted">{lead.readingTimeMinutes} min read</p>
         </div>
       </section>
 
-      {siteConfig.categories.map((cat) => {
-        const list = getArticlesByCategory(cat.slug).filter((a) => !latestSlugs.has(a.slug));
-        if (list.length === 0) return null;
-        return (
-          <section key={cat.slug} className="py-10 border-t border-gray-200">
-            <div className="flex items-baseline justify-between gap-4 mb-4">
-              <h2 className="text-xl font-bold text-gray-900">{cat.name}</h2>
-              <Link href={`/category/${cat.slug}`} className="text-sm text-teal-700 hover:underline shrink-0">
-                All {cat.name} guides
-              </Link>
-            </div>
-            <p className="text-gray-600 mb-6 max-w-3xl">{cat.description}</p>
-            <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
-              {list.map((a) => (
-                <li key={a.slug} className="border-b border-gray-100 pb-3">
-                  <Link href={`/articles/${a.slug}`} className="font-semibold text-gray-900 hover:text-teal-700">
-                    {a.headline}
+      {/* Three more */}
+      <section className="py-10 border-b border-line grid gap-8 sm:grid-cols-3">
+        {second.map((a) => (
+          <ArticleCard key={a.slug} article={a} />
+        ))}
+      </section>
+
+      {/* Latest list + sidebar */}
+      <div className="py-10 grid gap-12 lg:grid-cols-[1fr_300px]">
+        <section>
+          <h2 className="font-serif text-2xl font-bold pb-2 border-b-2 border-ink">Latest guides</h2>
+          {rest.map((a) => (
+            <ArticleRow key={a.slug} article={a} />
+          ))}
+          <p className="mt-6 text-[15px]">
+            Browse every guide by topic:{" "}
+            {siteConfig.categories.map((c, i) => (
+              <span key={c.slug}>
+                <Link href={`/category/${c.slug}`} className="text-rust underline underline-offset-2 hover:text-rust-dark">
+                  {c.name}
+                </Link>
+                {i < siteConfig.categories.length - 1 ? ", " : "."}
+              </span>
+            ))}
+          </p>
+        </section>
+
+        <aside className="space-y-10">
+          <section className="bg-white border border-line rounded-sm p-5">
+            <h2 className="font-serif text-xl font-bold">Start here</h2>
+            <p className="mt-1 text-sm text-muted">The guides people search for most.</p>
+            <ol className="mt-4 space-y-3">
+              {startHere.map((a, i) => (
+                <li key={a!.slug} className="grid grid-cols-[1.5rem_1fr] gap-2">
+                  <span className="font-serif text-lg font-bold text-rust leading-snug">{i + 1}</span>
+                  <Link href={`/articles/${a!.slug}`} className="text-[15px] font-medium leading-snug hover:text-rust">
+                    {a!.headline}
                   </Link>
-                  <p className="text-sm text-gray-600 mt-0.5 line-clamp-2">{a.excerpt}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section>
+            <h2 className="font-serif text-xl font-bold pb-2 border-b-2 border-ink">Topics</h2>
+            <ul>
+              {siteConfig.categories.map((c) => (
+                <li key={c.slug} className="py-3 border-b border-line">
+                  <Link href={`/category/${c.slug}`} className="font-semibold hover:text-rust">
+                    {c.name}
+                  </Link>
+                  <span className="text-sm text-muted"> · {articles.filter((a) => a.categorySlug === c.slug).length} guides</span>
+                  <p className="text-sm text-muted mt-0.5">{c.description}</p>
                 </li>
               ))}
             </ul>
           </section>
-        );
-      })}
+        </aside>
+      </div>
     </div>
   );
 }

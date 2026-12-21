@@ -69,11 +69,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     image: `${siteConfig.baseUrl}${article.coverImage}`,
     datePublished: article.publishedAt,
     dateModified: article.updatedAt,
-    author: {
-      "@type": "Organization",
-      name: siteConfig.teamName,
-      url: `${siteConfig.baseUrl}/about`,
-    },
+    author: { "@type": "Organization", name: siteConfig.teamName, url: `${siteConfig.baseUrl}/about` },
     publisher: { "@id": `${siteConfig.baseUrl}/#organization` },
     mainEntityOfPage: url,
     articleSection: article.categoryName,
@@ -81,7 +77,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8">
+    <div className="max-w-page mx-auto px-4 sm:px-6 pt-6">
       <SchemaJsonLd schema={schema} />
       <Breadcrumbs
         crumbs={[
@@ -90,48 +86,79 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         ]}
       />
 
-      <header className="mt-6">
-        <Link href={`/category/${article.categorySlug}`} className="text-sm font-semibold text-teal-700 hover:underline">
+      <header className="mt-6 max-w-[52rem]">
+        <Link
+          href={`/category/${article.categorySlug}`}
+          className="text-[12px] font-semibold uppercase tracking-[0.08em] text-rust hover:text-rust-dark"
+        >
           {article.categoryName}
         </Link>
-        <h1 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight leading-tight text-gray-900">{article.title}</h1>
-        <p className="mt-4 text-lg text-gray-600 leading-relaxed">{article.excerpt}</p>
-        <p className="mt-4 text-sm text-gray-500">
-          By{" "}
-          <Link href="/about" className="text-gray-700 hover:text-teal-700">
-            {siteConfig.teamName}
-          </Link>{" "}
-          · Published <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time> · Updated{" "}
-          <time dateTime={article.updatedAt}>{formatDate(article.updatedAt)}</time> · {article.readingTimeMinutes} min read
-        </p>
+        <h1 className="mt-2 font-serif text-[32px] sm:text-[44px] leading-[1.12] font-bold tracking-tight">{article.title}</h1>
+        <p className="mt-4 text-[19px] text-muted leading-relaxed">{article.excerpt}</p>
+        <div className="mt-5 py-3 border-y border-line text-[14px] text-muted flex flex-wrap gap-x-5 gap-y-1">
+          <span>
+            By{" "}
+            <Link href="/about" className="font-semibold text-ink hover:text-rust">
+              {siteConfig.teamName}
+            </Link>
+          </span>
+          <span>
+            Published <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
+          </span>
+          <span>
+            Updated <time dateTime={article.updatedAt}>{formatDate(article.updatedAt)}</time>
+          </span>
+          <span>{article.readingTimeMinutes} min read</span>
+        </div>
       </header>
 
-      <img
-        src={article.coverImage}
-        alt={article.coverAlt}
-        width={1200}
-        height={630}
-        fetchPriority="high"
-        className="mt-6 w-full rounded-md border border-gray-200"
-      />
+      <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,44rem)_1fr] lg:gap-16">
+        <div className="min-w-0">
+          <figure className="overflow-hidden rounded-sm border border-line bg-white">
+            <img
+              src={article.coverImage}
+              alt={article.coverAlt}
+              width={1200}
+              height={630}
+              fetchPriority="high"
+              className="w-full"
+            />
+          </figure>
 
-      <TableOfContents items={article.tableOfContents} />
+          <div className="lg:hidden">
+            <TableOfContents items={article.tableOfContents} variant="inline" />
+          </div>
 
-      <article className="article-content" dangerouslySetInnerHTML={{ __html: article.contentHtml }} />
+          <article className="article-content mt-8" dangerouslySetInnerHTML={{ __html: article.contentHtml }} />
 
-      <FaqAccordion faqs={article.faqs} />
+          <FaqAccordion faqs={article.faqs} />
 
-      <p className="mt-10 text-sm text-gray-600 border-t border-gray-200 pt-6">
-        Spotted a mistake or a step that no longer matches your screen? Email{" "}
-        <a href={`mailto:${siteConfig.contactEmail}`} className="text-teal-700 underline">
-          {siteConfig.contactEmail}
-        </a>{" "}
-        and we will check and update the guide. See our <Link href="/editorial-policy" className="text-teal-700 underline">editorial policy</Link>.
-      </p>
+          <aside className="mt-12 bg-white border border-line rounded-sm p-5 text-[15px] text-muted">
+            <p className="font-semibold text-ink">Something not matching your screen?</p>
+            <p className="mt-1">
+              Menus change between versions. Email{" "}
+              <a href={`mailto:${siteConfig.contactEmail}`} className="text-rust underline underline-offset-2">
+                {siteConfig.contactEmail}
+              </a>{" "}
+              with your version and what you see, and we will check and update this guide. How we work:{" "}
+              <Link href="/editorial-policy" className="text-rust underline underline-offset-2">
+                editorial policy
+              </Link>
+              .
+            </p>
+          </aside>
+        </div>
+
+        <div className="hidden lg:block">
+          <div className="sticky top-6">
+            <TableOfContents items={article.tableOfContents} variant="sidebar" />
+          </div>
+        </div>
+      </div>
 
       {related.length > 0 && (
-        <section className="mt-12 pt-8 border-t border-gray-200">
-          <h2 className="text-xl font-bold text-gray-900 mb-6">More {article.categoryName} guides</h2>
+        <section className="mt-16 pt-6 border-t-2 border-ink">
+          <h2 className="font-serif text-2xl font-bold mb-6">More {article.categoryName} guides</h2>
           <div className="grid gap-8 sm:grid-cols-3">
             {related.map((a) => (
               <ArticleCard key={a.slug} article={a} showCategory={false} />

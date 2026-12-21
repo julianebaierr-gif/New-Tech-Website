@@ -2,69 +2,67 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { siteConfig } from "@/lib/siteConfig";
 import { BrandLogo } from "@/components/BrandLogo";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const path = usePathname();
 
   return (
-    <header className="border-b border-gray-200 bg-white">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="flex items-center justify-between h-14">
-          <Link href="/" aria-label="TechOps Wire home">
+    <header className="bg-paper">
+      <div className="max-w-page mx-auto px-4 sm:px-6">
+        <div className="flex items-end justify-between gap-4 pt-6 pb-4">
+          <Link href="/" aria-label="TechOps Wire home" className="block">
             <BrandLogo />
+            <span className="hidden sm:block mt-1.5 text-[13px] text-muted">
+              Practical guides for Excel, Windows, Mac, Linux and the cloud
+            </span>
           </Link>
-
-          <nav className="hidden md:flex items-center gap-5 text-sm text-gray-700" aria-label="Main">
-            {siteConfig.categories.map((cat) => (
-              <Link key={cat.slug} href={`/category/${cat.slug}`} className="hover:text-teal-700">
-                {cat.name}
-              </Link>
-            ))}
-            <Link href="/about" className="hover:text-teal-700">
-              About
-            </Link>
-          </nav>
-
           <button
             type="button"
             onClick={() => setOpen(!open)}
-            className="md:hidden p-2 -mr-2 text-gray-700"
-            aria-label={open ? "Close menu" : "Open menu"}
+            className="md:hidden mb-0.5 text-sm font-medium text-ink border border-ink/20 rounded px-3 py-1.5"
             aria-expanded={open}
           >
-            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
-              {open ? (
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-              ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" d="M4 7h16M4 12h16M4 17h16" />
-              )}
-            </svg>
+            {open ? "Close" : "Menu"}
           </button>
         </div>
-      </div>
 
-      {open && (
-        <nav className="md:hidden border-t border-gray-200 px-4 py-3 text-[15px]" aria-label="Mobile">
-          {siteConfig.categories.map((cat) => (
-            <Link
-              key={cat.slug}
-              href={`/category/${cat.slug}`}
-              onClick={() => setOpen(false)}
-              className="block py-2 text-gray-800"
-            >
-              {cat.name}
-            </Link>
-          ))}
-          <Link href="/about" onClick={() => setOpen(false)} className="block py-2 text-gray-800">
-            About
-          </Link>
-          <Link href="/contact" onClick={() => setOpen(false)} className="block py-2 text-gray-800">
-            Contact
-          </Link>
+        <nav
+          className={`${open ? "block" : "hidden"} md:block border-t-2 border-ink border-b border-line`}
+          aria-label="Main"
+        >
+          <ul className="md:flex md:items-center md:gap-7 py-1 md:py-0 text-[15px] font-medium">
+            {siteConfig.categories.map((cat) => {
+              const active = path?.startsWith(`/category/${cat.slug}`);
+              return (
+                <li key={cat.slug}>
+                  <Link
+                    href={`/category/${cat.slug}`}
+                    onClick={() => setOpen(false)}
+                    className={`block py-2.5 md:py-3 border-b-2 md:-mb-px ${
+                      active ? "border-rust text-rust" : "border-transparent hover:text-rust"
+                    }`}
+                  >
+                    {cat.name}
+                  </Link>
+                </li>
+              );
+            })}
+            <li className="md:ml-auto">
+              <Link
+                href="/about"
+                onClick={() => setOpen(false)}
+                className="block py-2.5 md:py-3 text-muted hover:text-rust"
+              >
+                About
+              </Link>
+            </li>
+          </ul>
         </nav>
-      )}
+      </div>
     </header>
   );
 }

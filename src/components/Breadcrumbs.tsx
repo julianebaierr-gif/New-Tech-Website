@@ -25,10 +25,10 @@ export function Breadcrumbs({ crumbs }: { crumbs: BreadcrumbCrumb[] }) {
   return (
     <>
       <SchemaJsonLd schema={schema} />
-      <nav aria-label="Breadcrumb" className="text-sm text-gray-500">
+      <nav aria-label="Breadcrumb" className="text-sm text-muted">
         <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <li>
-            <Link href="/" className="hover:text-teal-700">
+            <Link href="/" className="hover:text-rust">
               Home
             </Link>
           </li>
@@ -36,11 +36,11 @@ export function Breadcrumbs({ crumbs }: { crumbs: BreadcrumbCrumb[] }) {
             <li key={c.href} className="flex items-center gap-2">
               <span aria-hidden="true">/</span>
               {i === crumbs.length - 1 ? (
-                <span className="text-gray-700" aria-current="page">
+                <span className="text-ink" aria-current="page">
                   {c.label}
                 </span>
               ) : (
-                <Link href={c.href} className="hover:text-teal-700">
+                <Link href={c.href} className="hover:text-rust">
                   {c.label}
                 </Link>
               )}

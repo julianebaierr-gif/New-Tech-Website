@@ -3,103 +3,131 @@
 @tailwind utilities;
 
 :root {
-  --ink: #111827;
-  --body: #374151;
-  --muted: #6b7280;
-  --line: #e5e7eb;
-  --paper: #ffffff;
-  --soft: #f9fafb;
-  --accent: #0f766e;
+  --ink: #1c1917;
+  --body: #2b2724;
+  --muted: #57534e;
+  --line: #e5ded2;
+  --paper: #faf8f4;
+  --rust: #b4441a;
+  --rust-dark: #8a3412;
+  --code-bg: #1f1d1a;
 }
 
-body {
-  color: var(--ink);
-  background: var(--paper);
-  -webkit-font-smoothing: antialiased;
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+::selection {
+  background: #f3d3c1;
 }
 
 /* ---------- Article body ---------- */
 .article-content {
-  font-size: 1.0625rem;
+  font-size: 1.075rem;
   line-height: 1.75;
   color: var(--body);
 }
 
 .article-content > * + * {
-  margin-top: 1.1rem;
+  margin-top: 1.15rem;
 }
 
 .article-content h2 {
+  font-family: var(--font-serif), Georgia, serif;
   color: var(--ink);
-  font-size: 1.5rem;
-  line-height: 1.3;
+  font-size: 1.75rem;
+  line-height: 1.25;
   font-weight: 700;
-  margin-top: 2.6rem;
-  scroll-margin-top: 5rem;
+  margin-top: 2.8rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 1.5rem;
 }
 
 .article-content h3 {
   color: var(--ink);
-  font-size: 1.175rem;
+  font-size: 1.2rem;
   line-height: 1.4;
   font-weight: 700;
-  margin-top: 1.8rem;
-  scroll-margin-top: 5rem;
+  margin-top: 2rem;
+  scroll-margin-top: 1.5rem;
 }
 
 .article-content h4 {
   color: var(--ink);
   font-weight: 700;
-  margin-top: 1.4rem;
+  margin-top: 1.5rem;
 }
 
 .article-content p.lead {
-  font-size: 1.15rem;
+  font-size: 1.2rem;
+  line-height: 1.7;
   color: var(--ink);
 }
 
+.article-content p.lead::first-letter {
+  font-family: var(--font-serif), Georgia, serif;
+  float: left;
+  font-size: 3.4rem;
+  line-height: 0.9;
+  font-weight: 700;
+  padding: 0.35rem 0.5rem 0 0;
+  color: var(--rust);
+}
+
 .article-content a {
-  color: var(--accent);
+  color: var(--rust);
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
 .article-content a:hover {
-  color: #115e59;
+  color: var(--rust-dark);
 }
 
 .article-content ul,
 .article-content ol {
-  padding-left: 1.4rem;
+  padding-left: 1.35rem;
 }
 
 .article-content ul {
-  list-style: disc;
+  list-style: square;
+}
+
+.article-content ul li::marker {
+  color: var(--rust);
 }
 
 .article-content ol {
   list-style: decimal;
 }
 
+.article-content ol li::marker {
+  font-weight: 700;
+  color: var(--ink);
+}
+
 .article-content li + li {
-  margin-top: 0.4rem;
+  margin-top: 0.45rem;
 }
 
 .article-content strong {
   color: var(--ink);
-  font-weight: 650;
+  font-weight: 600;
 }
 
-.article-content code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.9em;
+.article-content code,
+.article-content kbd,
+.article-content pre {
+  font-family: var(--font-mono), ui-monospace, Consolas, monospace;
 }
 
 .article-content :not(pre) > code {
-  background: #f3f4f6;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 0.05rem 0.3rem;
+  font-size: 0.88em;
+  background: #f1ebe2;
+  border-radius: 3px;
+  padding: 0.08rem 0.32rem;
   color: var(--ink);
   overflow-wrap: anywhere;
 }
@@ -111,36 +139,38 @@ body {
 }
 
 .article-content kbd {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.85em;
+  font-size: 0.82em;
   background: #fff;
-  border: 1px solid #d1d5db;
+  border: 1px solid #cfc6b8;
   border-bottom-width: 2px;
   border-radius: 4px;
-  padding: 0.05rem 0.35rem;
+  padding: 0.05rem 0.38rem;
   color: var(--ink);
   white-space: nowrap;
 }
 
 .article-content pre {
-  background: #111827;
-  color: #e5e7eb;
-  border-radius: 8px;
+  background: var(--code-bg);
+  color: #ece6dc;
+  border-radius: 4px;
   padding: 1rem 1.15rem;
   font-size: 0.875rem;
-  line-height: 1.6;
+  line-height: 1.65;
   overflow-x: auto;
 }
 
 .article-content pre code {
   background: none;
-  border: 0;
   padding: 0;
   color: inherit;
+  font-size: inherit;
 }
 
 .article-content .table-wrap {
   overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
 }
 
 .article-content table {
@@ -153,34 +183,36 @@ body {
 .article-content td {
   text-align: left;
   vertical-align: top;
-  padding: 0.6rem 0.75rem;
+  padding: 0.65rem 0.8rem;
   border-bottom: 1px solid var(--line);
+}
+
+.article-content tr:last-child td {
+  border-bottom: 0;
 }
 
 .article-content th {
   color: var(--ink);
-  font-weight: 650;
-  background: var(--soft);
-  border-bottom: 2px solid var(--line);
+  font-weight: 600;
+  background: #f4efe7;
 }
 
 .article-content .callout,
 .article-content .card,
 .article-content .code-block:not(:has(pre)) {
   border: 1px solid var(--line);
-  border-left: 4px solid var(--accent);
-  background: var(--soft);
-  border-radius: 6px;
-  padding: 0.9rem 1.1rem;
+  background: #fff;
+  border-radius: 4px;
+  padding: 1rem 1.15rem;
+}
+
+.article-content .callout {
+  border-left: 4px solid var(--rust);
 }
 
 .article-content .callout.warn {
-  border-left-color: #b45309;
-  background: #fffbeb;
-}
-
-.article-content .card {
-  border-left-width: 1px;
+  border-left-color: #b7791f;
+  background: #fffaf0;
 }
 
 .article-content .callout > * + *,
@@ -200,19 +232,28 @@ body {
 }
 
 .article-content .code-block:not(:has(pre)) {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-mono), ui-monospace, Consolas, monospace;
   font-size: 0.9rem;
 }
 
-.article-content .figure img {
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--line);
-  border-radius: 6px;
+/* Screenshots and figures */
+.article-content figure.shot {
+  margin-top: 1.8rem;
+  margin-bottom: 0.4rem;
 }
 
-.article-content .figure figcaption {
-  margin-top: 0.4rem;
+.article-content figure.shot img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.06), 0 8px 24px -12px rgba(28, 25, 23, 0.25);
+}
+
+.article-content figure figcaption {
+  margin-top: 0.55rem;
   font-size: 0.875rem;
+  line-height: 1.5;
   color: var(--muted);
 }

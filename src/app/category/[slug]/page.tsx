@@ -4,7 +4,7 @@ import { siteConfig, getCategory } from "@/lib/siteConfig";
 import { getArticlesByCategory } from "@/data/articles";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SchemaJsonLd } from "@/components/SchemaJsonLd";
-import { ArticleCard } from "@/components/ArticleCard";
+import { ArticleRow } from "@/components/ArticleCard";
 
 interface CategoryPageProps {
   params: Promise<{ slug: string }>;
@@ -56,19 +56,19 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+    <div className="max-w-page mx-auto px-4 sm:px-6 pt-6">
       <SchemaJsonLd schema={schema} />
       <Breadcrumbs crumbs={[{ label: category.name, href: `/category/${category.slug}` }]} />
 
-      <header className="mt-6 pb-8 border-b border-gray-200 max-w-3xl">
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900">{category.name} guides</h1>
-        <p className="mt-4 text-lg text-gray-600 leading-relaxed">{category.intro}</p>
-        <p className="mt-3 text-sm text-gray-500">{list.length} guides</p>
+      <header className="mt-6 pb-6 border-b-2 border-ink max-w-[52rem]">
+        <h1 className="font-serif text-[34px] sm:text-[42px] leading-tight font-bold">{category.name} guides</h1>
+        <p className="mt-4 text-lg text-muted leading-relaxed">{category.intro}</p>
+        <p className="mt-3 text-sm text-muted">{list.length} guides</p>
       </header>
 
-      <div className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="max-w-[52rem]">
         {list.map((a) => (
-          <ArticleCard key={a.slug} article={a} showCategory={false} />
+          <ArticleRow key={a.slug} article={a} />
         ))}
       </div>
     </div>

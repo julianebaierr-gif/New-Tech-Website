@@ -11,9 +11,9 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8">
+    <div className="max-w-prose mx-auto px-4 sm:px-6 pt-6">
       <Breadcrumbs crumbs={[{ label: "Contact", href: "/contact" }]} />
-      <h1 className="mt-6 text-3xl sm:text-4xl font-bold tracking-tight text-gray-900">Contact</h1>
+      <h1 className="mt-6 font-serif text-[34px] sm:text-[42px] leading-tight font-bold">Contact</h1>
 
       <div className="article-content mt-6">
         <p className="lead">
