@@ -2,107 +2,81 @@ export interface CategoryConfig {
   name: string;
   slug: string;
   description: string;
-  badgeColor: string;
-  iconName: string;
-}
-
-export interface AuthorConfig {
-  id: string;
-  name: string;
-  role: string;
-  avatar: string;
-  bio: string;
-  fullBio: string;
-  experienceYears: string;
-  location: string;
-  certifications: string[];
-  skills: string[];
-  socials: {
-    linkedin?: string;
-    github?: string;
-    twitter?: string;
-  };
+  intro: string;
+  metaTitle: string;
+  metaDescription: string;
+  accent: string;
 }
 
 export const siteConfig = {
   name: "TechOps Wire",
-  tagline: "Practical Cloud and Systems Tutorials",
-  description: "Tested practical manuals, cloud architecture comparisons, Linux commands, and Excel formulas written and tested by working technicians for IT operations.",
-  // When deploying on Vercel preview, set isStaging to true. 
-  // Set to false when custom domain is connected to enable full production indexing!
+  tagline: "Excel, Windows, Linux and Cloud How-To Guides",
+  description:
+    "Step-by-step guides for Excel and Google Sheets, Windows and Linux, and everyday cloud and server tasks, written in plain English with the exact menus, formulas and commands.",
+  // Set to true only on a preview deployment to keep it out of search engines.
   isStaging: false,
   productionUrl: "https://www.techopswire.com",
-  stagingUrl: "https://www.techopswire.com",
-  
+
   get baseUrl() {
     return this.productionUrl;
   },
 
-  editorialStandardsUrl: "/editorial-policy",
+  // Byline used on every article. The site is run by a small team, so articles carry the
+  // team name rather than individual names.
+  teamName: "TechOps Wire Team",
   contactEmail: "info.techopswire@gmail.com",
   googleSiteVerification: "ZrghEub1-zRi1ld6WuvJLAb_Fo039b4oLjQbrV894QM",
   bingSiteVerification: "98533D5A610C8BB068BDE589D75E9C6F",
   foundedYear: 2026,
 
-  // 4 Core Categories
   categories: [
     {
-      name: "Data & Excel Automation",
+      name: "Excel & Sheets",
       slug: "data-excel-automation",
-      description: "Excel formulas, drop-down lists, formatting tricks, and practical data cleaning steps.",
-      badgeColor: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
-      iconName: "Table",
+      description: "Formulas, drop-down lists, duplicates, blank rows and other everyday spreadsheet jobs.",
+      intro:
+        "Guides for the spreadsheet tasks people search for most: removing duplicates, building drop-down lists, freezing columns, fixing #SPILL! errors and writing XLOOKUP and COUNTIF formulas. Each guide shows the menu path and the formula, and says which Excel versions support it.",
+      metaTitle: "Excel and Google Sheets Guides",
+      metaDescription:
+        "Step-by-step Excel and Google Sheets guides: remove duplicates, drop-down lists, XLOOKUP, COUNTIF, freeze panes, blank rows and #SPILL! errors.",
+      accent: "#15803d",
     },
     {
-      name: "Cloud & Infrastructure",
+      name: "Cloud & Linux",
       slug: "cloud-infrastructure",
-      description: "Linux commands, AWS server setups, Docker tips, and network troubleshooting.",
-      badgeColor: "bg-blue-500/10 text-blue-400 border-blue-500/20",
-      iconName: "Cloud",
+      description: "Linux commands, Ubuntu Server, Docker and AWS basics explained with working examples.",
+      intro:
+        "Plain explanations of Linux permissions and devices, installing Ubuntu Server, how Docker containers are put together, and choosing an AWS EC2 instance type. Commands are shown in full so you can copy them, with a note wherever a step changes system settings.",
+      metaTitle: "Cloud, Linux and Docker Guides",
+      metaDescription:
+        "Practical guides to Linux permissions, Ubuntu Server installation, Docker container architecture, AWS EC2 instance types and cloud storage.",
+      accent: "#1d4ed8",
     },
     {
-      name: "AI & Developer Tools",
+      name: "AI & Dev Tools",
       slug: "ai-developer-tools",
-      description: "ChatGPT troubleshooting, developer utilities, file handling tips, and daily productivity fixes.",
-      badgeColor: "bg-purple-500/10 text-purple-400 border-purple-500/20",
-      iconName: "Cpu",
+      description: "ChatGPT limits and slowdowns, agentic AI, AI security and other developer topics.",
+      intro:
+        "Explainers for the AI tools people use at work: why ChatGPT slows down, what its file upload limits are, what agentic AI means and how companies protect data when staff use AI assistants.",
+      metaTitle: "AI and Developer Tool Guides",
+      metaDescription:
+        "Clear explainers on ChatGPT speed and file upload limits, agentic AI, AI security posture management and developer APIs.",
+      accent: "#7c3aed",
     },
     {
-      name: "OS & Systems",
+      name: "Windows & Mac",
       slug: "os-systems",
-      description: "Windows 11 settings, Linux file permissions, server migration roadmaps, and maintenance tips.",
-      badgeColor: "bg-amber-500/10 text-amber-400 border-amber-500/20",
-      iconName: "Terminal",
+      description: "Windows 11 and Windows Server, Mac keyboard tricks, laptop resets, screenshots and system tools.",
+      intro:
+        "How-to guides for Windows PCs and servers: Windows 11 Home vs Pro, Task Manager, checking PC specs, factory resetting an HP laptop, taking screenshots on a Dell and planning for the Windows Server 2019 end of support.",
+      metaTitle: "Windows and Mac How-To Guides",
+      metaDescription:
+        "Windows 11 and Windows Server how-to guides: Home vs Pro, Task Manager, PC specs, factory reset, screenshots, em dashes on Mac and end-of-support dates.",
+      accent: "#b45309",
     },
   ] as CategoryConfig[],
-
-  // Contributing Authors for Google E-E-A-T
-  authors: [
-    {
-      id: "evan-mitchell",
-      name: "Evan Mitchell",
-      role: "Cloud Infrastructure Specialist & Systems Administrator",
-      avatar: "/authors/evan-mitchell.jpg",
-      bio: "Systems administrator with 3+ years managing enterprise Linux servers, AWS EC2 instances, and Docker containers. Evan focuses on practical bash scripting and secure network configurations.",
-      fullBio: "Evan Mitchell is a cloud infrastructure technician and systems administrator based in Austin, Texas. Over 3+ years of hands-on operations experience, Evan has deployed and maintained Linux server clusters, architected cost-effective AWS EC2 configurations, and containerized internal applications with Docker. He tests all commands on clean Ubuntu LTS and Debian virtual machines before publishing, ensuring tutorials are accurate and safe for production environments.",
-      experienceYears: "3+ Years Industry Experience",
-      location: "Austin, Texas, United States",
-      certifications: ["AWS Certified Solutions Architect (Associate)", "CompTIA Linux+", "Docker Certified Associate"],
-      skills: ["Linux Server Administration (Ubuntu/Debian)", "AWS EC2, VPC & S3", "Docker Networking & Volumes", "Bash Shell Scripting", "Windows Server 2019/2022"],
-      socials: {},
-    },
-    {
-      id: "sarah-blake",
-      name: "Sarah Blake",
-      role: "Senior Data Operations & Spreadsheet Analyst",
-      avatar: "/authors/sarah-blake.jpg",
-      bio: "Data analyst with 3+ years designing automated reporting engines, dynamic financial spreadsheets, and clean data workflows in Microsoft Excel and Google Sheets.",
-      fullBio: "Sarah Blake is a data operations analyst and business intelligence specialist based in Chicago, Illinois. With 3+ years of professional experience in operational analytics and financial modeling, Sarah helps teams eliminate data discrepancies, build dynamic Excel workbooks with XLOOKUP and dynamic arrays, and establish clean spreadsheet validation rules. She focuses on non-destructive data cleaning and reliable formula architecture.",
-      experienceYears: "3+ Years Industry Experience",
-      location: "Chicago, Illinois, United States",
-      certifications: ["Microsoft Office Specialist: Excel Expert", "Google Data Analytics Professional", "Power BI Data Analyst Associate"],
-      skills: ["Advanced Excel Formulas (XLOOKUP, FILTER, UNIQUE)", "Data Hygiene & De-duplication", "Data Validation & Dynamic Drop-Down Lists", "Google Sheets Automation", "SQL & Power Query"],
-      socials: {},
-    },
-  ] as AuthorConfig[],
 };
+
+export function getCategory(slug: string): CategoryConfig | undefined {
+  return siteConfig.categories.find((c) => c.slug === slug);
+}

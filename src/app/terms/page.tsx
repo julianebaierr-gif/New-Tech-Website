@@ -85,10 +85,10 @@ export default function TermsPage() {
             3. Disclaimer of Warranties and Liability
           </h2>
           <p>
-            While our editorial staff rigorously tests every tutorial in clean lab environments before publication, operating system configurations, software versions, and cloud provider settings vary widely across individual machines.
+            We check our guides carefully, but operating system configurations, software versions and cloud provider settings vary widely between machines, so always back up important data before following any guide.
           </p>
           <p>
-            TechOps Wire provides all materials on an &quot;as is&quot; basis without warranties of any kind, whether express or implied. Under no circumstances will TechOps Wire, its authors, or its publishers be liable for any direct, indirect, incidental, or consequential damages resulting from the execution of commands, loss of data, hardware malfunction, or system downtime.
+            TechOps Wire provides all materials on an &quot;as is&quot; basis without warranties of any kind, whether express or implied. Under no circumstances will TechOps Wire or its publishers be liable for any direct, indirect, incidental, or consequential damages resulting from the execution of commands, loss of data, hardware malfunction, or system downtime.
           </p>
           <p className="font-semibold text-slate-900">
             You are strongly advised to test all commands, scripts, and registry or configuration modifications in an isolated staging or test environment with active backups before applying them to mission-critical production systems.

@@ -5,21 +5,21 @@ import { SchemaJsonLd } from "@/components/SchemaJsonLd";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "TechOps Wire Privacy and Cookie Policy | TechOps Wire",
+    absolute: "Privacy and Cookie Policy | TechOps Wire",
   },
   description: "Review the TechOps Wire privacy policy regarding data collection, cookie usage, reader analytics, and our strict commitment to visitor privacy protection.",
   alternates: {
     canonical: `${siteConfig.baseUrl}/privacy`,
   },
   openGraph: {
-    title: "TechOps Wire Privacy and Cookie Policy | TechOps Wire",
+    title: "Privacy and Cookie Policy | TechOps Wire",
     description: "Review the TechOps Wire privacy policy regarding data collection, cookie usage, reader analytics, and our strict commitment to visitor privacy protection.",
     url: `${siteConfig.baseUrl}/privacy`,
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "TechOps Wire Privacy and Cookie Policy | TechOps Wire",
+    title: "Privacy and Cookie Policy | TechOps Wire",
     description: "Review the TechOps Wire privacy policy regarding data collection, cookie usage, reader analytics, and our strict commitment to visitor privacy protection.",
   },
 };
@@ -62,23 +62,23 @@ export default function PrivacyPage() {
             1. Server Logs and Network Data
           </h2>
           <p>
-            Like most websites, TechOps Wire follows standard procedures for utilizing log files. When visitors access our tutorials, our web servers automatically log certain non-personally identifiable information.
+            Like most websites, TechOps Wire uses log files. When visitors access our tutorials, our web servers automatically log certain non-personally identifiable information.
           </p>
           <p>
             This information includes Internet Protocol (IP) addresses, browser type, Internet Service Provider (ISP), date and time stamp, referring/exit pages, and the number of clicks. These logs are used solely to analyze web traffic patterns, administer the site, prevent denial-of-service attacks, and ensure reliable server uptime. This data is not linked to any personally identifiable information.
           </p>
         </section>
 
-        {/* 2. Cookies and Web Beacons */}
+        {/* 2. Cookies and Analytics */}
         <section className="space-y-3">
           <h2 className="text-xl font-bold text-slate-900 tracking-tight">
-            2. Cookies and Web Beacons
+            2. Cookies and Analytics
           </h2>
           <p>
-            TechOps Wire uses cookies to store information about visitors&apos; preferences and to record user-specific information on which pages the visitor accesses. This helps us optimize our website content and improve site performance.
+            TechOps Wire itself does not set cookies. Your browser settings let you block or delete cookies set by any website.
           </p>
           <p>
-            Third-party vendors, including advertising networks or analytics providers, may also use cookies, JavaScript, or Web Beacons in their respective technologies. You can choose to disable cookies through your individual browser settings. Detailed information about cookie management with specific web browsers can be found at the browsers&apos; respective websites.
+            We use Ahrefs Web Analytics to count page views. It does not use cookies and does not collect personal information. If we add advertising or other third-party services in the future, those providers may use cookies, and we will update this policy before they go live. You can choose to disable cookies through your individual browser settings. Detailed information about cookie management with specific web browsers can be found at the browsers&apos; respective websites.
           </p>
         </section>
 

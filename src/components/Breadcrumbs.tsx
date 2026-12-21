@@ -8,51 +8,45 @@ export interface BreadcrumbCrumb {
 }
 
 export function Breadcrumbs({ crumbs }: { crumbs: BreadcrumbCrumb[] }) {
-  const baseUrl = siteConfig.baseUrl;
-
-  const breadcrumbSchema = {
+  const schema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.baseUrl },
+      ...crumbs.map((c, i) => ({
         "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": baseUrl,
-      },
-      ...crumbs.map((c, idx) => ({
-        "@type": "ListItem",
-        "position": idx + 2,
-        "name": c.label,
-        "item": `${baseUrl}${c.href}`,
+        position: i + 2,
+        name: c.label,
+        item: `${siteConfig.baseUrl}${c.href}`,
       })),
     ],
   };
 
   return (
     <>
-      <SchemaJsonLd schema={breadcrumbSchema} />
-      <nav aria-label="Breadcrumb" className="mb-6 flex items-center space-x-2 text-xs text-slate-500">
-        <Link href="/" className="hover:text-blue-600 transition-colors">
-          Home
-        </Link>
-        {crumbs.map((c, idx) => {
-          const isLast = idx === crumbs.length - 1;
-          return (
-            <div key={c.href} className="flex items-center space-x-2">
-              <span className="text-slate-300">/</span>
-              {isLast ? (
-                <span className="text-slate-800 font-medium truncate max-w-[200px] sm:max-w-xs">
+      <SchemaJsonLd schema={schema} />
+      <nav aria-label="Breadcrumb" className="text-sm text-gray-500">
+        <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <li>
+            <Link href="/" className="hover:text-teal-700">
+              Home
+            </Link>
+          </li>
+          {crumbs.map((c, i) => (
+            <li key={c.href} className="flex items-center gap-2">
+              <span aria-hidden="true">/</span>
+              {i === crumbs.length - 1 ? (
+                <span className="text-gray-700" aria-current="page">
                   {c.label}
                 </span>
               ) : (
-                <Link href={c.href} className="hover:text-blue-600 transition-colors">
+                <Link href={c.href} className="hover:text-teal-700">
                   {c.label}
                 </Link>
               )}
-            </div>
-          );
-        })}
+            </li>
+          ))}
+        </ol>
       </nav>
     </>
   );

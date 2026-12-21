@@ -1,30 +1,45 @@
 # TechOps Wire
-> Practical Guides for Cloud, Spreadsheets & Operating Systems
+> Step-by-step how-to guides for Excel and Google Sheets, Windows and Mac, Linux and the cloud.
 
-TechOps Wire publishes technical guides, Excel automation tutorials, cloud architecture comparisons, and operating system maintenance roadmaps. Every tutorial is written and verified by real human specialists on clean test systems and enterprise environments.
+TechOps Wire is a small independent site. Guides are written and maintained by the TechOps Wire Team and list the menus, formulas and commands needed for each task. About: https://www.techopswire.com/about
 
-## Content Silos
-- [Data & Excel Automation](https://techopswire.com/category/data-excel-automation): Microsoft Excel formulas, dynamic arrays (XLOOKUP, UNIQUE, FILTER), data validation drop-down menus, and spreadsheet cleansing methods.
-- [Cloud & Infrastructure](https://techopswire.com/category/cloud-infrastructure): Linux server administration, AWS EC2 instance sizing, Docker networking and container volume architectures.
-- [AI & Developer Tools](https://techopswire.com/category/ai-developer-tools): Large language model token constraints, developer API integrations, context window limits, and automation pipelines.
-- [OS & Systems](https://techopswire.com/category/os-systems): Windows 11 enterprise settings, Linux permissions (chmod/chown), and Windows Server lifecycle upgrade strategies.
+## Excel & Sheets
+- [How to Highlight and Remove Duplicates in Excel (Step-by-Step)](https://www.techopswire.com/articles/how-to-remove-duplicates-in-excel)
+- [How to Create and Edit Dynamic Drop-Down Lists in Excel](https://www.techopswire.com/articles/excel-drop-down-list)
+- [How to Insert and Format Bullet Points in Excel](https://www.techopswire.com/articles/how-to-add-bullet-points-in-excel)
+- [How to Hide, Unhide, and View Hidden Rows in Excel](https://www.techopswire.com/articles/how-to-unhide-rows-in-excel)
+- [How to Use XLOOKUP in Excel (With Examples)](https://www.techopswire.com/articles/how-to-use-xlookup)
+- [How to Sort in Google Sheets (Without Mixing Up Your Data)](https://www.techopswire.com/articles/how-to-sort-in-google-sheets)
+- [How to Freeze Rows and Columns in Excel (Freeze Panes)](https://www.techopswire.com/articles/how-to-freeze-columns-in-excel)
+- [How to Use Find and Replace in Excel (Wildcards, Line Breaks and Formulas)](https://www.techopswire.com/articles/find-and-replace-in-excel)
+- [How to Fix the #SPILL! Error in Excel](https://www.techopswire.com/articles/spill-error-in-excel)
+- [How to Remove Blank Rows in Excel (Without Losing Data)](https://www.techopswire.com/articles/how-to-remove-blank-rows-in-excel)
+- [Excel Insert Row Shortcut: Add One or Many Rows Fast](https://www.techopswire.com/articles/insert-row-shortcut-excel)
+- [COUNTIF & SUMIF Formulas in Excel: Practical Examples](https://www.techopswire.com/articles/how-to-use-countif)
 
-## Editorial Staff & Technical Authors
-- [Sarah Blake](https://techopswire.com/authors/sarah-blake): Senior Data Operations & Spreadsheet Analyst. Specializes in advanced Excel formula architecture and spreadsheet validation.
-- [Evan Mitchell](https://techopswire.com/authors/evan-mitchell): Cloud Infrastructure Specialist & Systems Administrator. Specializes in Linux server administration, AWS EC2, and Docker containerization.
+## Cloud & Linux
+- [AWS EC2 Instance Types Explained: Sizing, Families and Costs](https://www.techopswire.com/articles/aws-ec2-instance-types-explained)
+- [Linux File Permissions Explained: chmod, chown & Octal Notation](https://www.techopswire.com/articles/linux-file-permissions-chmod-chown)
+- [Docker Container Architecture: Images, Volumes and Networks](https://www.techopswire.com/articles/docker-container-architecture)
+- [Business Benefits of Cloud Computing: Architecture, ROI & Scale](https://www.techopswire.com/articles/benefits-of-cloud-computing)
+- [What is Cloud Storage? Object vs Block vs File Storage](https://www.techopswire.com/articles/cloud-based-file-storage)
+- [Microsoft Defender for Cloud Setup and Security Auditing](https://www.techopswire.com/articles/microsoft-defender-for-cloud)
+- [How to Install and Configure Ubuntu Server (24.04 and 26.04 LTS)](https://www.techopswire.com/articles/how-to-install-ubuntu)
+- [What Is a Linux Device? /dev, Block and Character Devices Explained](https://www.techopswire.com/articles/what-is-a-linux-device)
 
-## Core Technical Guides
-- [How to Highlight and Remove Duplicates in Excel](https://techopswire.com/articles/how-to-remove-duplicates-in-excel)
-- [How to Create and Edit Dynamic Drop-Down Lists in Excel](https://techopswire.com/articles/excel-drop-down-list)
-- [AWS EC2 Instance Types Explained](https://techopswire.com/articles/aws-ec2-instance-types-explained)
-- [Docker Container Architecture](https://techopswire.com/articles/docker-container-architecture)
-- [Linux File Permissions Explained](https://techopswire.com/articles/linux-file-permissions-chmod-chown)
-- [Windows 11 Pro vs Home](https://techopswire.com/articles/windows-11-pro-vs-home)
-- [Why is ChatGPT So Slow](https://techopswire.com/articles/why-is-chatgpt-so-slow)
-- [ChatGPT File Upload Limits](https://techopswire.com/articles/chatgpt-file-upload-limits)
-- [Windows Server 2019 End of Life](https://techopswire.com/articles/windows-server-2019-end-of-life)
+## AI & Dev Tools
+- [Why is ChatGPT So Slow? Real Causes and Practical Fixes](https://www.techopswire.com/articles/why-is-chatgpt-so-slow)
+- [ChatGPT File Upload Limits: Token Contexts and Handling](https://www.techopswire.com/articles/chatgpt-file-upload-limits)
+- [TMF620 Product Catalog Management API Architecture](https://www.techopswire.com/articles/tmf620-product-catalog-management-api)
+- [What Is Agentic AI? How AI Agents Work, With Examples](https://www.techopswire.com/articles/what-is-agentic-ai)
+- [What Is AI Security Posture Management (AI-SPM)? Risks and Controls](https://www.techopswire.com/articles/ai-security-posture-management)
 
-## Policies & Verification
-- [Editorial Policy & Testing Standards](https://techopswire.com/editorial-policy)
-- [About Us](https://techopswire.com/about)
-- [Contact Editorial Team](https://techopswire.com/contact)
+## Windows & Mac
+- [Windows 11 Pro vs Home: BitLocker and Remote Desktop](https://www.techopswire.com/articles/windows-11-pro-vs-home)
+- [Windows Server 2019 End of Life: Upgrade and Migration](https://www.techopswire.com/articles/windows-server-2019-end-of-life)
+- [How to Factory Reset an HP Laptop Safely (Windows 11/10)](https://www.techopswire.com/articles/how-to-factory-reset-hp-laptop)
+- [Cloud Download vs Local Reinstall Recovery Options](https://www.techopswire.com/articles/cloud-download-vs-local-reinstall)
+- [How to Screenshot on a Dell Laptop or Desktop (Windows 11 and 10)](https://www.techopswire.com/articles/how-to-screenshot-on-dell)
+- [How to Check Your PC Specs on Windows 11 and 10](https://www.techopswire.com/articles/how-to-check-pc-specs)
+- [What Is Task Manager? How to Use It in Windows 11 and 10](https://www.techopswire.com/articles/what-is-a-task-manager)
+- [How to Type an Em Dash on a Mac (and En Dashes and Other Symbols)](https://www.techopswire.com/articles/em-dash-on-mac)

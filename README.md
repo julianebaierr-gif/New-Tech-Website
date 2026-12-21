@@ -1,32 +1,21 @@
-# SysOps Journal 🚀
-**Enterprise Cloud Architecture, Linux Systems & Data Automation**
+# TechOps Wire
 
-An independent, peer-reviewed technical publication built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS**. Engineered specifically for the **B2B Cloud, DevOps & Enterprise Systems** niche, following all 2026 Google Core Update standards.
+Source for https://www.techopswire.com, a Next.js (App Router) site with step-by-step guides for Excel and Google Sheets, Windows and Mac, Linux and the cloud.
 
----
+## Develop
 
-## ⚡ Features
-- **100/100 Core Web Vitals:** Static Site Generation (SSG) with instantaneous TTFB and zero layout shift.
-- **2026 SEO Engine:**
-  - Automated `noindex` staging protection for `.vercel.app` preview deployments (toggleable in `src/lib/siteConfig.ts`).
-  - Dynamic `sitemap.xml` and `robots.txt` generation.
-  - Complete JSON-LD Schemas: `Organization`, `WebSite`, `TechArticle`, `FAQPage`, and `BreadcrumbList`.
-  - Interactive Table of Contents (TOC) with scroll-spy jump links.
-- **E-E-A-T Governance:** Verified author profiles with `sameAs` LinkedIn credentials, dedicated Editorial & Fact-Checking policy pages.
-
----
-
-## 🛠️ Local Development
 ```bash
 npm install
 npm run dev
 ```
-Open [http://localhost:3000](http://localhost:3000) to view the live site.
 
----
+## Content
 
-## 🚢 Deploying to Vercel
-1. Import this repository into [Vercel](https://vercel.com).
-2. Framework Preset: **Next.js** (automatically detected).
-3. Click **Deploy**.
-4. Once your custom domain is attached in Vercel, set `isStaging: false` in `src/lib/siteConfig.ts` to enable full production search engine indexing.
+- Articles live in `src/data/articles.ts`. To edit them as files, run `node scripts/articles-io.js export <dir>`, edit `<dir>/<slug>/body.html` and `meta.json`, then `node scripts/articles-io.js import <dir>`.
+- Cover images are in `public/images/covers/` and at-a-glance figures in `public/images/figures/`.
+- Categories, site name and contact details are in `src/lib/siteConfig.ts`.
+- When an article is changed, update its `updatedAt` date. Removed articles get a redirect in `next.config.ts`.
+
+## Deploy
+
+Pushing to `main` deploys to Vercel.

@@ -1,73 +1,27 @@
 import { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/siteConfig";
-import { getSortedArticles } from "@/data/articles";
+import { getSortedArticles, getArticlesByCategory } from "@/data/articles";
+
+// Dates come from the content itself, never from build time.
+const SITE_UPDATED = "2026-12-21";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = siteConfig.baseUrl;
+  const base = siteConfig.baseUrl;
+  const articles = getSortedArticles();
+  const latest = articles.reduce((max, a) => (a.updatedAt > max ? a.updatedAt : max), SITE_UPDATED);
 
-  // 1. Static Root & Core Pages
-  const staticRoutes: MetadataRoute.Sitemap = [
-    {
-      url: `${baseUrl}`,
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/editorial-policy`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/privacy`,
-      lastModified: new Date(),
-      changeFrequency: "yearly",
-      priority: 0.4,
-    },
-    {
-      url: `${baseUrl}/terms`,
-      lastModified: new Date(),
-      changeFrequency: "yearly",
-      priority: 0.4,
-    },
+  const pages: MetadataRoute.Sitemap = [
+    { url: `${base}/`, lastModified: latest },
+    ...["about", "editorial-policy", "contact", "privacy", "terms"].map((p) => ({
+      url: `${base}/${p}`,
+      lastModified: SITE_UPDATED,
+    })),
+    ...siteConfig.categories.map((c) => {
+      const list = getArticlesByCategory(c.slug);
+      const updated = list.reduce((max, a) => (a.updatedAt > max ? a.updatedAt : max), SITE_UPDATED);
+      return { url: `${base}/category/${c.slug}`, lastModified: updated };
+    }),
+    ...articles.map((a) => ({ url: `${base}/articles/${a.slug}`, lastModified: a.updatedAt })),
   ];
-
-  // 2. Category Silos
-  const categoryRoutes: MetadataRoute.Sitemap = siteConfig.categories.map((cat) => ({
-    url: `${baseUrl}/category/${cat.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "daily",
-    priority: 0.9,
-  }));
-
-  // 3. Author Profiles (E-E-A-T)
-  const authorRoutes: MetadataRoute.Sitemap = siteConfig.authors.map((auth) => ({
-    url: `${baseUrl}/authors/${auth.id}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly",
-    priority: 0.8,
-  }));
-
-  // 4. Articles (High Priority)
-  const articleRoutes: MetadataRoute.Sitemap = getSortedArticles().map((art) => ({
-    url: `${baseUrl}/articles/${art.slug}`,
-    lastModified: new Date(art.updatedAt),
-    changeFrequency: "weekly",
-    priority: 0.85,
-  }));
-
-  return [...staticRoutes, ...categoryRoutes, ...authorRoutes, ...articleRoutes];
+  return pages;
 }
