@@ -12,7 +12,7 @@ export const siteConfig = {
   name: "TechOps Wire",
   tagline: "Excel, Windows, Linux and Cloud How-To Guides",
   description:
-    "Step-by-step guides for Excel and Google Sheets, Windows and Linux, and everyday cloud and server tasks, written in plain English with the exact menus, formulas and commands.",
+    "Step-by-step guides for Excel, Google Sheets, Windows, Linux and cloud tasks, written in plain English with the exact menus, formulas and commands.",
   // Set to true only on a preview deployment to keep it out of search engines.
   isStaging: false,
   productionUrl: "https://www.techopswire.com",

@@ -68,7 +68,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         "@id": `${siteConfig.baseUrl}/#organization`,
         name: siteConfig.name,
         url: siteConfig.baseUrl,
-        logo: `${siteConfig.baseUrl}/logo.png`,
+        logo: { "@type": "ImageObject", url: `${siteConfig.baseUrl}/logo.png`, width: 512, height: 512 },
+        description: siteConfig.description,
         email: siteConfig.contactEmail,
       },
       {

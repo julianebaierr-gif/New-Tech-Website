@@ -27,7 +27,7 @@ export default function EditorialPolicyPage() {
         <h2 id="topics">Choosing topics</h2>
         <p>
           We write about tasks people actually need to get done in Excel and Google Sheets, Windows and macOS, Linux and the main cloud
-          platforms. We do not publish news, product reviews, or articles on subjects outside these areas.
+          platforms, plus the AI and developer tools people use at work. We do not publish news, product reviews, or articles on subjects outside these areas.
         </p>
 
         <h2 id="accuracy">Accuracy</h2>

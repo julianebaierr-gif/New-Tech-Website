@@ -17,8 +17,8 @@ export function PostList({ page }: { page: number }) {
   return (
     <>
       <div className="space-y-6">
-        {posts.map((a) => (
-          <PostExcerpt key={a.slug} article={a} />
+        {posts.map((a, i) => (
+          <PostExcerpt key={a.slug} article={a} eager={i === 0} />
         ))}
       </div>
       {total > 1 && (

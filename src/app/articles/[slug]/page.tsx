@@ -9,7 +9,8 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SchemaJsonLd } from "@/components/SchemaJsonLd";
 import { ArticleCard } from "@/components/ArticleCard";
 import { WithSidebar } from "@/components/Sidebar";
-import { formatDate } from "@/lib/format";
+import { formatDate, displayImage } from "@/lib/format";
+import { articleSources } from "@/data/sources";
 import { LogoMark } from "@/components/BrandLogo";
 
 interface ArticlePageProps {
@@ -59,6 +60,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   if (!article) notFound();
 
   const url = `${siteConfig.baseUrl}/articles/${article.slug}`;
+  const sources = articleSources[article.slug] ?? [];
   const related = getArticlesByCategory(article.categorySlug)
     .filter((a) => a.slug !== article.slug)
     .slice(0, 3);
@@ -102,7 +104,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         </p>
 
         <img
-          src={article.coverImage}
+          src={displayImage(article.coverImage)}
           alt={article.coverAlt}
           width={1200}
           height={630}
@@ -115,6 +117,21 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         <div className="article-content" dangerouslySetInnerHTML={{ __html: article.contentHtml }} />
 
         <FaqAccordion faqs={article.faqs} />
+
+        {sources.length > 0 && (
+          <section className="mt-8">
+            <h2 className="text-[20px] font-bold mb-3">Official documentation</h2>
+            <ul className="list-disc pl-6 space-y-1.5 text-[15px]">
+              {sources.map((s) => (
+                <li key={s.url}>
+                  <a href={s.url} className="text-brand hover:underline" target="_blank" rel="noopener">
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <p className="mt-8 pt-4 border-t border-line text-[14px] text-muted">
           Posted in{" "}

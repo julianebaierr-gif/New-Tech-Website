@@ -18,6 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { n } = await params;
   return {
     title: `Latest Guides - Page ${n}`,
+    description: `Page ${n} of the latest TechOps Wire guides: step-by-step Excel, Google Sheets, Windows, Linux and cloud tutorials, newest first.`,
     alternates: { canonical: `${siteConfig.baseUrl}/page/${n}` },
   };
 }

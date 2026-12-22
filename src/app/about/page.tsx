@@ -6,9 +6,9 @@ import { articles } from "@/data/articles";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
-  title: "About TechOps Wire",
+  title: "About Us",
   description:
-    "TechOps Wire is a small independent site publishing practical how-to guides for Excel, Windows, Linux and cloud tasks. Who runs it, what we cover and how guides are written.",
+    "TechOps Wire is a small independent site of how-to guides for Excel, Windows, Linux and cloud tasks: who runs it, what we cover and how guides are written.",
   alternates: { canonical: `${siteConfig.baseUrl}/about` },
 };
 
