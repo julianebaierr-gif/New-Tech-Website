@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Open_Sans, Roboto_Mono } from "next/font/google";
+import Script from "next/script";
 import { siteConfig } from "@/lib/siteConfig";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -88,19 +89,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <head>
         <SchemaJsonLd schema={siteSchema} />
-        <script src="https://analytics.ahrefs.com/analytics.js" data-key="GWNiuxLBr7VCqm7S2X7EKQ" async />
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-GT76342JK2" />
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-GT76342JK2');",
-          }}
-        />
       </head>
       <body className="min-h-screen flex flex-col bg-page text-ink font-sans text-[16px]">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
+        {/* Analytics load after the page is idle so they do not block the first interaction. */}
+        <Script src="https://analytics.ahrefs.com/analytics.js" data-key="GWNiuxLBr7VCqm7S2X7EKQ" strategy="lazyOnload" />
+        <Script src="https://www.googletagmanager.com/gtag/js?id=G-GT76342JK2" strategy="lazyOnload" />
+        <Script id="ga4-init" strategy="lazyOnload">
+          {"window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-GT76342JK2');"}
+        </Script>
       </body>
     </html>
   );
