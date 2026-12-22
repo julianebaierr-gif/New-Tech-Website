@@ -101,9 +101,7 @@ export const articleSources: Record<string, SourceLink[]> = {
   "how-to-remove-blank-rows-in-excel": [
     { label: "Microsoft Support: Filter data in a range or table", url: `${MS}/excel/get-started/filter-data-in-a-range-or-table-in-excel` },
   ],
-  "how-to-install-ubuntu": [
-    { label: "Ubuntu Server documentation", url: "https://ubuntu.com/server/docs/" },
-  ],
+  // how-to-install-ubuntu has its own documentation box inside the article.
   "what-is-a-task-manager": [
     { label: "Microsoft Support: System configuration tools in Windows", url: `${MS}/windows/experience/system-configuration-tools-in-windows` },
   ],
