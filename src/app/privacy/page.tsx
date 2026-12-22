@@ -77,10 +77,12 @@ export default function PrivacyPage() {
             2. Cookies and Analytics
           </h2>
           <p>
-            TechOps Wire itself does not set cookies. Your browser settings let you block or delete cookies set by any website.
+            We use Google Analytics to understand how many people read the site, which pages they visit and how they found us. Google Analytics sets cookies (such as <code>_ga</code>) and collects information like your approximate location, device, browser, the pages you view and the site that referred you. It does not give us your name or email address. Google processes this data under its own privacy policy, described at{" "}
+            <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className="text-brand hover:underline">How Google uses information from sites that use its services</a>. You can opt out with the{" "}
+            <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className="text-brand hover:underline">Google Analytics opt-out browser add-on</a>.
           </p>
           <p>
-            We use Ahrefs Web Analytics to count page views. It does not use cookies and does not collect personal information. If we add advertising or other third-party services in the future, those providers may use cookies, and we will update this policy before they go live. You can choose to disable cookies through your individual browser settings. Detailed information about cookie management with specific web browsers can be found at the browsers&apos; respective websites.
+            We also use Ahrefs Web Analytics to count page views. It does not use cookies and does not collect personal information. If we add advertising or other third-party services in the future, those providers may use cookies, and we will update this policy before they go live. You can choose to block or delete cookies through your individual browser settings. Detailed information about cookie management with specific web browsers can be found at the browsers&apos; respective websites.
           </p>
         </section>
 
