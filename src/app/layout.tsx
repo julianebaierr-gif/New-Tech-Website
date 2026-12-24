@@ -89,6 +89,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <head>
+        <link rel="alternate" type="application/rss+xml" title="TechOps Wire" href="/feed.xml" />
         <SchemaJsonLd schema={siteSchema} />
       </head>
       <body className="min-h-screen flex flex-col bg-page text-ink font-sans text-[16px]">

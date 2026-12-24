@@ -367,3 +367,18 @@ SPEC['em-dash-on-mac'] = {
                         'rows': [['--', '—'], ['omw', 'On my way!'], ['->', '→']], 'hi': 0, 'width': 520},
                'alt': 'macOS Text Replacements list replacing two hyphens with an em dash'},
 }
+
+SPEC['how-to-clean-keyboard-keys'] = {
+    'cover': {'type': 'diagram', 'title': 'Cleaning a keyboard in five steps', 'layers': [
+        ('1.  Power off', 'unplug USB, switch off wireless, shut down the laptop', (180, 68, 26)),
+        ('2.  Shake out loose debris', 'upside down, tap the back gently', (29, 78, 216)),
+        ('3.  Compressed air', 'short bursts between rows, can kept upright', (21, 128, 61)),
+        ('4.  Wipe with 70% isopropyl alcohol', 'lint-free cloth, damp not wet, swab the edges', (124, 58, 237)),
+        ('5.  Let it dry', 'a few minutes for alcohol, overnight for washed keycaps', (100, 116, 139))], 'width': 860},
+    'alt': 'Five steps to clean a keyboard: power off, shake out debris, compressed air, wipe with isopropyl alcohol, let it dry',
+    'inline': {'after': 'what-not-to-use', 'caption': 'What is safe on a keyboard and what is not.',
+               'spec': {'type': 'table', 'title': 'Keyboard cleaning', 'heading': 'Safe or avoid', 'cols': [('Product', 250, 'l'), ('Keyboard body', 150, 'l'), ('Removed keycaps', 160, 'l')],
+                        'rows': [['Compressed air', 'Yes', 'Yes'], ['70% isopropyl alcohol on a cloth', 'Yes', 'Yes'], ['Warm water with dish soap', 'No', 'Yes, then dry'], ['Bleach or ammonia cleaners', 'No', 'No'], ['Dishwasher', 'No', 'No']],
+                        'hi': 1, 'width': 640},
+               'alt': 'Table showing compressed air and 70% isopropyl alcohol are safe, soapy water only for removed keycaps, and bleach or a dishwasher never'},
+}

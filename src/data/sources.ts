@@ -95,6 +95,9 @@ export const articleSources: Record<string, SourceLink[]> = {
   "what-is-agentic-ai": [
     { label: "Anthropic: Building effective agents", url: "https://www.anthropic.com/research/building-effective-agents" },
   ],
+  "how-to-clean-keyboard-keys": [
+    { label: "Apple Support: How to clean the keyboard of your MacBook or MacBook Pro", url: "https://support.apple.com/en-us/102365" },
+  ],
   "how-to-check-pc-specs": [
     { label: "Microsoft Support: Find information about your Windows device", url: `${MS}/windows/experience/find-information-about-your-windows-device` },
   ],
