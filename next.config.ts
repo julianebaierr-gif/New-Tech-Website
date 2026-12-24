@@ -16,7 +16,6 @@ const nextConfig: NextConfig = {
       { source: "/articles/ai-chips-news-today", destination: "/category/ai-developer-tools", permanent: true },
       { source: "/articles/ai-writing-tools-updates-2026", destination: "/category/ai-developer-tools", permanent: true },
       { source: "/articles/ai-essay-writer-free", destination: "/category/ai-developer-tools", permanent: true },
-      { source: "/articles/how-to-clean-keyboard-keys", destination: "/category/os-systems", permanent: true },
       { source: "/articles/cloud-accounting-for-small-business", destination: "/category/cloud-infrastructure", permanent: true },
     ];
   },
