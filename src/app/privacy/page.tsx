@@ -53,7 +53,7 @@ export default function PrivacyPage() {
           Privacy Policy
         </h1>
         <p className="text-slate-600 text-base sm:text-lg leading-relaxed pt-1">
-          Effective Date: September 24, 2026. This policy explains what information is collected when you visit TechOps Wire and how that data is protected.
+          Effective Date: September 24, 2026. Last updated: December 24, 2026. This policy explains what information is collected when you visit TechOps Wire and how that data is protected.
         </p>
       </header>
 
@@ -82,7 +82,22 @@ export default function PrivacyPage() {
             <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className="text-brand hover:underline">Google Analytics opt-out browser add-on</a>.
           </p>
           <p>
-            We also use Ahrefs Web Analytics to count page views. It does not use cookies and does not collect personal information. If we add advertising or other third-party services in the future, those providers may use cookies, and we will update this policy before they go live. You can choose to block or delete cookies through your individual browser settings. Detailed information about cookie management with specific web browsers can be found at the browsers&apos; respective websites.
+            We also use Ahrefs Web Analytics to count page views. It does not use cookies and does not collect personal information. You can choose to block or delete cookies through your individual browser settings. Detailed information about cookie management with specific web browsers can be found at the browsers&apos; respective websites.
+          </p>
+        </section>
+
+        {/* Advertising */}
+        <section className="space-y-3">
+          <h2 className="text-xl font-bold text-slate-900 tracking-tight">
+            Advertising
+          </h2>
+          <p>
+            We show adverts through Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on your previous visits to this and other websites. Google&apos;s advertising cookies enable it and its partners to serve ads to you based on your visits to this site and/or other sites on the internet.
+          </p>
+          <p>
+            You can opt out of personalised advertising in Google&apos;s{" "}
+            <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" className="text-brand hover:underline">Ads Settings</a>, or opt out of some third-party vendors&apos; use of cookies for personalised advertising at{" "}
+            <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" className="text-brand hover:underline">www.aboutads.info</a>. Visitors in the EEA, UK and Switzerland are asked for consent, through Google&apos;s consent message, before personalised ads are shown to them.
           </p>
         </section>
 

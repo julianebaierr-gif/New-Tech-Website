@@ -55,6 +55,7 @@ export const metadata: Metadata = {
     google: siteConfig.googleSiteVerification,
     other: {
       "msvalidate.01": siteConfig.bingSiteVerification,
+      "google-adsense-account": "ca-pub-5220591099681567",
       "ahrefs-site-verification": "7a7c014725cbc4652c5262252e63ffe84624482592b22a1a69924574b846241a",
     },
   },
@@ -100,6 +101,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Script id="ga4-init" strategy="lazyOnload">
           {"window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-GT76342JK2');"}
         </Script>
+        <Script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5220591099681567"
+          crossOrigin="anonymous"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );

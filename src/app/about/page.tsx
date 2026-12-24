@@ -62,8 +62,8 @@ export default function AboutPage() {
         <h2 id="independence">Independence</h2>
         <p>
           TechOps Wire is not affiliated with Microsoft, Apple, Google, Amazon, Canonical or any other company mentioned on the site,
-          and no company pays to be included in a guide. If the site ever carries advertising or affiliate links, they will be
-          clearly labelled and kept separate from the guides themselves.
+          and no company pays to be included in a guide. The site shows adverts served by Google AdSense; they are
+          kept separate from the guides, and advertisers have no say in what we write.
         </p>
 
         <h2 id="contact">Corrections and contact</h2>
